@@ -416,40 +416,38 @@ function compararDeslizante(valor) {
 .skin-pro label {
   display: block;
   margin-top: 15px;
+
+<style>
+.skin-pro {
+  background: linear-gradient(145deg, #211438, #100b1c);
+  border: 1px solid #9b59d0;
+  padding: 22px;
+  border-radius: 22px;
+  margin: 20px 0;
+  color: white;
+  box-shadow: 0 0 20px rgba(160, 80, 255, 0.18);
+}
+
+.skin-pro h2 {
+  color: #e4baff;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px #a64dff;
+}
+
+.skin-pro label {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #e8d8ff;
+}
+
+.skin-pro input {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: #c77dff;
+  cursor: pointer;
 }
 </style>
-
-<div class="skin-pro">
-  <h2>✨ VYTRON SKIN PRO</h2>
-
-  <label>Suavização da pele</label>
-  <input type="range" min="0" max="100" value="0"
-  oninput="vytronSkin()"
-  id="skinSmooth">
-
-  <label>Brilho natural</label>
-  <input type="range" min="0" max="100" value="0"
-  oninput="vytronSkin()"
-  id="skinGlow">
-
-  <label>Intensidade</label>
-  <input type="range" min="0" max="100" value="50"
-  oninput="vytronSkin()"
-  id="skinIntensity">
-</div>
-
-<script>
-function vytronSkin() {
-  const smooth = Number(document.getElementById('skinSmooth').value);
-  const glow = Number(document.getElementById('skinGlow').value);
-  const intensity = Number(document.getElementById('skinIntensity').value);
-
-  const foto = document.getElementById('preview');
-
-  const suavizacao = (smooth * intensity / 100) / 20;
-  const brilho = 1 + (glow * intensity / 100) / 250;
-
-  foto.style.filter =
-    `blur(${suavizacao}px) brightness(${brilho})`;
-}
-</script>
+ 

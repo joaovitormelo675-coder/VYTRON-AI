@@ -330,3 +330,25 @@ function vytronSignature(tipo){
  vytronAtualizar();
 }
 </script>
+<img id="preview">
+<button onclick="vytronComparar()">ANTES / DEPOIS</button>
+ </body>:
+<script>
+let vytronOriginal = true;
+
+function vytronComparar() {
+  if (!preview.src) {
+    alert('Escolha uma foto primeiro!');
+    return;
+  }
+
+  vytronOriginal = !vytronOriginal;
+
+  if (vytronOriginal) {
+    preview.style.filter = 'none';
+    preview.style.boxShadow = 'none';
+  } else {
+    vytronAtualizar();
+  }
+}
+</script>

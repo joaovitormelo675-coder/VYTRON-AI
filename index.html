@@ -171,3 +171,49 @@ function efeitosVytron() {
   controle.addEventListener('input', efeitosVytron);
 });
 </script>
+<style>
+.filtros-vytron {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.filtros-vytron button {
+  margin:0;
+  padding:16px 8px;
+  background:linear-gradient(135deg,#7138dc,#bd65ff);
+  border:1px solid #bd65ff;
+  font-size:15px;
+}
+</style>
+
+<div class="card">
+  <h2>🎨 Filtros VYTRON AI</h2>
+  <p>Escolha seu estilo favorito.</p>
+  <div class="filtros-vytron">
+    <button onclick="aplicarFiltro('lanche')">Lanche</button>
+    <button onclick="aplicarFiltro('assado')">Assado</button>
+    <button onclick="aplicarFiltro('crosta')">Crosta</button>
+    <button onclick="aplicarFiltro('ensolarado')">Ensolarado</button>
+    <button onclick="aplicarFiltro('resplender')">Resplender</button>
+  </div>
+</div>
+
+<script>
+function aplicarFiltro(nome) {
+  const valores = {
+    lanche: [105, 115, 115],
+    assado: [108, 120, 125],
+    crosta: [95, 125, 90],
+    ensolarado: [120, 105, 125],
+    resplender: [115, 110, 140]
+  };
+
+  const ids = ['brilho', 'contraste', 'saturacao'];
+
+  ids.forEach((id, i) => {
+    const controle = document.getElementById(id);
+    controle.value = valores[nome][i];
+    controle.dispatchEvent(new Event('input'));
+  });
+}
+</script>

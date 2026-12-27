@@ -1,12 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VYTRON-AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYTRON AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080810;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{text-align:center;padding:20px}
+h1{color:#ad72ff;letter-spacing:4px;font-size:35px}
+.subtitle{color:#aaa}
+.card{
+ background:#171725;
+ border:1px solid #393047;
+ border-radius:18px;
+ padding:18px;
+ margin:18px 0;
+}
+button{
+ background:linear-gradient(90deg,#7138dc,#bd65ff);
+ color:white;
+ border:0;
+ padding:14px;
+ border-radius:12px;
+ width:100%;
+ font-weight:bold;
+ margin-top:12px;
+}
+#preview{
+ width:100%;
+ border-radius:14px;
+ margin-top:18px;
+ display:none;
+}
+input[type=file]{display:none}
+label{display:block;margin-top:18px;color:#ddd}
+input[type=range]{width:100%;accent-color:#ad72ff}
+</style>
 </head>
 <body>
-  <h1>VYTRON-AI</h1>
-  <p>Bem-vindo à inteligência artificial!</p>
+
+<header>
+<h1>VYTRON AI</h1>
+<p class="subtitle">Seu estúdio de edição inteligente.</p>
+</header>
+
+<div class="card">
+<h2>📸 Escolher fotografia</h2>
+<p>Importe uma foto da sua galeria.</p>
+<input type="file" id="foto" accept="image/*">
+<button onclick="document.getElementById('foto').click()">
+ESCOLHER FOTO
+</button>
+<img id="preview">
+</div>
+
+<div class="card">
+<h2>✨ Ajustes profissionais</h2>
+
+<label>Brilho</label>
+<input type="range" id="brilho" min="50" max="200" value="100">
+
+<label>Contraste</label>
+<input type="range" id="contraste" min="50" max="200" value="100">
+
+<label>Saturação</label>
+<input type="range" id="saturacao" min="0" max="250" value="100">
+
+<label>Nitidez visual</label>
+<input type="range" id="nitidez" min="100" max="150" value="100">
+
+<button onclick="resetar()">RESTAURAR FOTO</button>
+<button onclick="salvar()">SALVAR FOTO EDITADA</button>
+</div>
+
+<script>
+const foto=document.getElementById('foto');
+const preview=document.getElementById('preview');
+const controles=['brilho','contraste','saturacao','nitidez'];
+
+foto.addEventListener('change',function(e){
+ const arquivo=e.target.files[0];
+ if(!arquivo)return;
+ preview.src=URL.createObjectURL(arquivo);
+ preview.style.display='block';
+});
+
+function atualizar(){
+ if(!preview.src)return;
+ preview.style.filter=
+ `brightness(${brilho.value}%) contrast(${contraste.value}%) saturate(${saturacao.value}%)`;
+ preview.style.transform='none';
+}
+
+controles.forEach(id=>{
+ document.getElementById(id).addEventListener('input',atualizar);
+});
+
+function resetar(){
+ controles.forEach(id=>{
+  document.getElementById(id).value=id==='nitidez'?100:100;
+ });
+ preview.style.filter='none';
+}
+
+function salvar(){
+ if(!foto.files[0]){
+  alert('Escolha uma foto primeiro!');
+  return;
+ }
+ const imagem=new Image();
+ imagem.onload=function(){
+  const canvas=document.createElement('canvas');
+  canvas.width=imagem.width;
+  canvas.height=imagem.height;
+  const ctx=canvas.getContext('2d');
+  ctx.filter=`brightness(${brilho.value}%) contrast(${contraste.value}%) saturate(${saturacao.value}%)`;
+  ctx.drawImage(imagem,0,0);
+  const link=document.createElement('a');
+  link.download='VYTRON-AI.jpg';
+  link.href=canvas.toDataURL('image/jpeg',0.95);
+  link.click();
+ };
+ imagem.src=preview.src;
+}
+</script>
+
 </body>
 </html>
+  

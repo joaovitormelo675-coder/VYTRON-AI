@@ -268,3 +268,65 @@ vyPreset={b:100,c:100,s:100,t:0};
 vytronAtualizar();
 }
              </script>
+</body>
+<style>
+.signature-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.signature-grid button{
+ margin:0;
+ min-height:58px;
+ background:linear-gradient(135deg,#25203a,#814bd1);
+ border:1px solid #a879ff;
+}
+</style>
+
+<div class="card">
+<h2>💎 VYTRON SIGNATURE</h2>
+<p>Filtros premium com um toque.</p>
+
+<div class="signature-grid">
+<button onclick="vytronSignature('portrait')">Portrait Pro</button>
+<button onclick="vytronSignature('skin')">Clean Skin</button>
+<button onclick="vytronSignature('golden')">Golden Hour</button>
+<button onclick="vytronSignature('flash')">Flash Camera</button>
+<button onclick="vytronSignature('dark')">Dark Luxury</button>
+<button onclick="vytronSignature('crystal')">Crystal Glow</button>
+<button onclick="vytronSignature('film')">Film 2000</button>
+<button onclick="vytronSignature('instagram')">Instagram Vibe</button>
+</div>
+</div>
+
+<script>
+function vytronSignature(tipo){
+ const filtros={
+ portrait:[108,112,108],
+ skin:[112,105,105],
+ golden:[112,108,125],
+ flash:[120,118,115],
+ dark:[90,125,90],
+ crystal:[115,110,118],
+ film:[105,92,85],
+ instagram:[108,110,115]
+ };
+
+ const v=filtros[tipo];
+ const b=document.getElementById('vyBright');
+ const c=document.getElementById('vyContrast');
+ const s=document.getElementById('vySat');
+
+ if(!v || !b || !c || !s || !preview.src){
+  alert('Escolha uma foto primeiro!');
+  return;
+ }
+
+ document.getElementById('vyInt').value=100;
+ b.value=v[0];
+ c.value=v[1];
+ s.value=v[2];
+
+ vytronAtualizar();
+}
+</script>

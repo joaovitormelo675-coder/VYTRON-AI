@@ -352,3 +352,47 @@ function vytronComparar() {
   }
 }
 </script>
+<img id="preview">
+<div id="comparador">
+  <input type="range" min="0" max="100" value="50"
+  oninput="compararDeslizante(this.value)">
+  <span>ARRASTE PARA COMPARAR</span>
+</div>
+</body>
+<script>
+function compararDeslizante(valor) {
+  const original = document.getElementById('vytronOriginalFoto');
+
+  if (original) {
+    original.style.clipPath =
+      `inset(0 ${100 - valor}% 0 0)`;
+  }
+}
+
+(function() {
+  const foto = document.getElementById('preview');
+
+  if (!foto) return;
+
+  const original = document.createElement('img');
+  original.id = 'vytronOriginalFoto';
+
+  original.style.cssText =
+    'position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;clip-path:inset(0 50% 0 0);pointer-events:none;';
+
+  const area = document.createElement('div');
+  area.style.cssText =
+    'position:relative;width:100%;display:inline-block;';
+
+  foto.parentNode.insertBefore(area, foto);
+  area.appendChild(foto);
+  area.appendChild(original);
+
+  foto.style.display = 'block';
+  foto.style.width = '100%';
+
+  foto.addEventListener('load', function() {
+    original.src = foto.src;
+  });
+})();
+</script>

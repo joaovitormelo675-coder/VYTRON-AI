@@ -136,3 +136,38 @@ function salvar(){
 </body>
 </html>
 </body>
+<div class="card">
+<h2>✨ Efeitos VYTRON</h2>
+
+<label>Brilho Glow</label>
+<input type="range" id="glow" min="0" max="30" value="0">
+
+<label>Luz Neon</label>
+<input type="range" id="neon" min="0" max="20" value="0">
+
+<label>Efeito Cinematográfico</label>
+<input type="range" id="cinema" min="0" max="100" value="0">
+</div>
+
+<script>
+const glow = document.getElementById('glow');
+const neon = document.getElementById('neon');
+const cinema = document.getElementById('cinema');
+
+function efeitosVytron() {
+  if (!preview.src) return;
+
+  preview.style.filter =
+  `brightness(${Number(brilho.value) + Number(glow.value)}%)
+   contrast(${Number(contraste.value) + Number(cinema.value) / 4}%)
+   saturate(${Number(saturacao.value) + Number(neon.value) * 3}%)`;
+
+  preview.style.boxShadow =
+  `0 0 ${glow.value}px #bd65ff,
+   0 0 ${neon.value * 2}px #00eaff`;
+}
+
+[glow, neon, cinema].forEach(controle => {
+  controle.addEventListener('input', efeitosVytron);
+});
+</script>

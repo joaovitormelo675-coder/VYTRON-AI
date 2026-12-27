@@ -185,35 +185,86 @@ function efeitosVytron() {
   font-size:15px;
 }
 </style>
+</body>
+<style>
+.vytron-panel{background:#171725;padding:18px;border-radius:18px;margin-top:20px}
+.vytron-panel h2{color:#bd8cff}
+.vytron-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vytron-grid button{margin:0}
+.vytron-panel input{width:100%;accent-color:#bd65ff}
+.vytron-panel label{display:block;margin-top:15px}
+</style>
 
-<div class="card">
-  <h2>🎨 Filtros VYTRON AI</h2>
-  <p>Escolha seu estilo favorito.</p>
-  <div class="filtros-vytron">
-    <button onclick="aplicarFiltro('lanche')">Lanche</button>
-    <button onclick="aplicarFiltro('assado')">Assado</button>
-    <button onclick="aplicarFiltro('crosta')">Crosta</button>
-    <button onclick="aplicarFiltro('ensolarado')">Ensolarado</button>
-    <button onclick="aplicarFiltro('resplender')">Resplender</button>
-  </div>
+<div class="vytron-panel">
+<h2>🎨 VYTRON FILTERS PRO</h2>
+<p>Escolha seu estilo favorito</p>
+
+<div class="vytron-grid">
+<button onclick="vytronFiltro('natural')">Natural</button>
+<button onclick="vytronFiltro('beauty')">Beauty</button>
+<button onclick="vytronFiltro('cinema')">Cinema</button>
+<button onclick="vytronFiltro('luxury')">Luxury</button>
+<button onclick="vytronFiltro('vintage')">Vintage</button>
+<button onclick="vytronFiltro('glow')">Glow</button>
+</div>
+
+<label>Intensidade</label>
+<input id="vyInt" type="range" min="0" max="100" value="100">
+
+<label>Brilho</label>
+<input id="vyBright" type="range" min="50" max="160" value="100">
+
+<label>Contraste</label>
+<input id="vyContrast" type="range" min="50" max="160" value="100">
+
+<label>Saturação</label>
+<input id="vySat" type="range" min="0" max="200" value="100">
+
+<label>Temperatura</label>
+<input id="vyTemp" type="range" min="-50" max="50" value="0">
+
+<button onclick="vytronReset()">RESTAURAR AJUSTES</button>
 </div>
 
 <script>
-function aplicarFiltro(nome) {
-  const valores = {
-    lanche: [105, 115, 115],
-    assado: [108, 120, 125],
-    crosta: [95, 125, 90],
-    ensolarado: [120, 105, 125],
-    resplender: [115, 110, 140]
-  };
+let vyBase = {b:100,c:100,s:100,t:0};
+let vyPreset = {b:100,c:100,s:100,t:0};
 
-  const ids = ['brilho', 'contraste', 'saturacao'];
-
-  ids.forEach((id, i) => {
-    const controle = document.getElementById(id);
-    controle.value = valores[nome][i];
-    controle.dispatchEvent(new Event('input'));
-  });
+function vytronFiltro(tipo){
+const presets={
+natural:{b:103,c:105,s:105,t:2},
+beauty:{b:108,c:103,s:108,t:4},
+cinema:{b:95,c:120,s:90,t:-8},
+luxury:{b:105,c:112,s:112,t:5},
+vintage:{b:105,c:90,s:80,t:15},
+glow:{b:115,c:105,s:115,t:8}
+};
+vyPreset=presets[tipo];
+document.getElementById('vyInt').value=100;
+vytronAtualizar();
 }
-</script>
+
+function vytronAtualizar(){
+if(!preview.src)return;
+let i=Number(document.getElementById('vyInt').value)/100;
+let b=Number(document.getElementById('vyBright').value);
+let c=Number(document.getElementById('vyContrast').value);
+let s=Number(document.getElementById('vySat').value);
+let t=Number(document.getElementById('vyTemp').value);
+
+preview.style.filter=
+`brightness(${100+(b*vyPreset.b/100-100)*i}%) contrast(${100+(c*vyPreset.c/100-100)*i}%) saturate(${100+(s*vyPreset.s/100-100)*i}%) sepia(${Math.max(0,t+vyPreset.t)*0.25}%) hue-rotate(${Math.min(0,t+vyPreset.t)*0.3}deg)`;
+}
+
+['vyInt','vyBright','vyContrast','vySat','vyTemp'].forEach(id=>{
+document.getElementById(id).addEventListener('input',vytronAtualizar);
+});
+
+function vytronReset(){
+['vyInt','vyBright','vyContrast','vySat','vyTemp'].forEach((id,index)=>{
+document.getElementById(id).value=[100,100,100,100,0][index];
+});
+vyPreset={b:100,c:100,s:100,t:0};
+vytronAtualizar();
+}
+             </script>
